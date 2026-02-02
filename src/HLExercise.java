@@ -2,12 +2,12 @@ import java.io.FileWriter;
 
 public class HLExercise {
 
-    public static void fileWriting (String day, int avgTemp, boolean hasFinished){
-        String data = "" + day + " - " + avgTemp;
-        try (FileWriter out = new FileWriter("DaysData.txt", true)){
-            out.write("\n"+data);
-            //out.close();
-            if(hasFinished) out.write("\n");
+    public static void fileWriting (String data){
+        //String data = "" + day + " - " + avgTemp;
+        try {
+            FileWriter out = new FileWriter("DaysData.txt");
+            out.write(data);
+            out.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -16,6 +16,7 @@ public class HLExercise {
 
     public static void average (String[] days, int[][] temps){
         int avg, sum = 0;
+        String data = "";
         for (int i = 0; i < days.length; i++) {
             for (int j = 0; j < temps[0].length; j++) {
                 sum += temps[i][j];
@@ -23,16 +24,16 @@ public class HLExercise {
             }
             avg = sum / temps[0].length;
             System.out.println(days[i] + " " + avg);
-            if(i == days.length-1) {
-                fileWriting(days[i], avg, true);
-                return;
+            if ( i == 0 ){
+                data += days[i] + " - " + avg;
+            } else {
+                data += ", " + days[i] + " - " + avg;
             }
-            fileWriting(days[i], avg, false);
             sum = 0;
             avg = 0;
 
         }
-        fileWriting("", 0, false);
+        fileWriting(data);
     }
 
     public static void main(String[] args) {
